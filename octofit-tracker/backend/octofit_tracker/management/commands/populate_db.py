@@ -1,7 +1,5 @@
 from django.core.management.base import BaseCommand
 from django.conf import settings
-from djongo import connection
-
 import pymongo
 
 class Command(BaseCommand):
@@ -16,7 +14,7 @@ class Command(BaseCommand):
             db[col].drop()
 
         # Create unique index on email for users
-        db.users.create_index({'email': 1}, unique=True)
+        db.users.create_index([('email', 1)], unique=True)
 
         # Sample users
         users = [
